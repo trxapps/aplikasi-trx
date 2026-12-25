@@ -1,21 +1,21 @@
 const parsePrice = (raw) => {
   if (typeof raw === 'number') return Number.isFinite(raw) && raw > 0 ? raw : null;
   if (typeof raw !== 'string') return null;
-  const cleaned = raw.replace(/[^\\d.,]/g, '').trim();
+  const cleaned = raw.replace(/[^\d.,]/g, '').trim();
   if (!cleaned) return null;
   const comma = cleaned.lastIndexOf(',');
   const dot = cleaned.lastIndexOf('.');
   let normalized = cleaned;
   if (comma > -1 && dot > -1) {
     normalized = comma > dot
-      ? cleaned.replace(/\\./g, '').replace(',', '.')
+      ? cleaned.replace(/\./g, '').replace(',', '.')
       : cleaned.replace(/,/g, '');
   } else if (comma > -1) {
     normalized = cleaned.length - comma - 1 === 2
       ? cleaned.replace(',', '.')
       : cleaned.replace(/,/g, '');
   } else if (dot > -1 && cleaned.length - dot - 1 === 3) {
-    normalized = cleaned.replace(/\\./g, '');
+    normalized = cleaned.replace(/\./g, '');
   }
   const value = Number.parseFloat(normalized);
   return Number.isFinite(value) && value > 0 ? value : null;
