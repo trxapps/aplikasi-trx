@@ -30,7 +30,7 @@ test('proxies an allowed POST route, query string and JSON body to Supabase', as
 
   await handler({
     method: 'POST',
-    url: '/api/whatsapp/send-product?source=storefront',
+    url: '/api/whatsapp?__whatsapp_path=send-product&source=storefront',
     body: payload,
   }, response);
 
@@ -54,7 +54,7 @@ test('proxies GET order lookups and preserves encoded path segments', async () =
   });
   const response = makeResponse();
 
-  await handler({ method: 'GET', url: '/api/whatsapp/orders/TRX-AB12?details=1' }, response);
+  await handler({ method: 'GET', url: '/api/whatsapp?__whatsapp_path=orders%2FTRX-AB12&details=1' }, response);
 
   assert.equal(target, 'https://project.supabase.co/functions/v1/whatsapp-api/orders/TRX-AB12?details=1');
   assert.equal(response.statusCode, 200);
@@ -68,11 +68,11 @@ test('rejects unknown paths and unsupported methods without contacting Supabase'
   });
 
   const unknown = makeResponse();
-  await handler({ method: 'POST', url: '/api/whatsapp/webhook' }, unknown);
+  await handler({ method: 'POST', url: '/api/whatsapp?__whatsapp_path=webhook' }, unknown);
   assert.equal(unknown.statusCode, 404);
 
   const method = makeResponse();
-  await handler({ method: 'DELETE', url: '/api/whatsapp/send-product' }, method);
+  await handler({ method: 'DELETE', url: '/api/whatsapp?__whatsapp_path=send-product' }, method);
   assert.equal(method.statusCode, 405);
   assert.equal(method.headers.allow, 'GET, POST');
   assert.equal(fetchCount, 0);
