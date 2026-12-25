@@ -85,7 +85,7 @@ test('returns a structured 502 when Supabase cannot be reached', async () => {
   });
   const response = makeResponse();
 
-  await handler({ method: 'POST', url: '/api/whatsapp/send-product', body: {} }, response);
+  await handler({ method: 'POST', url: '/api/whatsapp?__whatsapp_path=send-product', body: {} }, response);
 
   assert.equal(response.statusCode, 502);
   assert.equal(JSON.parse(response.body).ok, false);
