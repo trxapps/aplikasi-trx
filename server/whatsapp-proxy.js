@@ -67,7 +67,7 @@ export function createWhatsAppProxyHandler({
       return json(res, 404, { ok: false, message: 'WhatsApp API route not found.' });
     }
     if (!isAllowedRoute(method, subPath)) {
-      if (GET_ROUTES.has(subPath) || POST_ROUTES.has(subPath) || /^\\/orders\\/TRX-[A-Z0-9]{4,16}$/i.test(subPath)) {
+      if (GET_ROUTES.has(subPath) || POST_ROUTES.has(subPath) || isOrderRoute(subPath)) {
         res.setHeader('Allow', 'GET, POST');
         return json(res, 405, { ok: false, message: 'Method not allowed.' });
       }
