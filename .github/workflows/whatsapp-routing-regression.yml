@@ -1,0 +1,27 @@
+name: WhatsApp routing regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api/whatsapp/**'
+      - 'server/whatsapp-proxy.js'
+      - 'tests/whatsapp-proxy.test.js'
+      - 'vercel.json'
+      - 'package.json'
+      - '.github/workflows/whatsapp-routing-regression.yml'
+  push:
+    branches: [fix/vercel-whatsapp-catch-all]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
