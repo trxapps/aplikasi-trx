@@ -1,0 +1,8 @@
+{
+  "name": "Remix TRX Online Store",
+  "description": "Minimalist mobile-first shopping experience featuring curated tech, footwear, apparel, and accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

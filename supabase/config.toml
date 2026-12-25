@@ -1,0 +1,9 @@
+project_id = "axednjikcambzbkxyqpp"
+
+[functions.whatsapp-api]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+# Meta Cloud API webhooks do not send a Supabase JWT.
+# Authenticity is enforced inside the function via HMAC-SHA256 (X-Hub-Signature-256).
+verify_jwt = false

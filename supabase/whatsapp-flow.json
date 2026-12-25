@@ -1,0 +1,132 @@
+{
+  "version": "6.0",
+  "screens": [
+    {
+      "id": "ORDER_SUMMARY",
+      "title": "Order Summary",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "order_id": {
+          "type": "string",
+          "__example__": "TRX-8A4F2C91"
+        },
+        "flow_token": {
+          "type": "string",
+          "__example__": "tok_example_123456"
+        },
+        "customer_name": {
+          "type": "string",
+          "__example__": "Alex Morgan"
+        },
+        "items_summary": {
+          "type": "string",
+          "__example__": "1x Apple Watch Series 11 (Silver Aluminium · 46mm GPS) - RM 1,799"
+        },
+        "subtotal": {
+          "type": "string",
+          "__example__": "RM 1,799"
+        },
+        "discount": {
+          "type": "string",
+          "__example__": "RM 0"
+        },
+        "shipping": {
+          "type": "string",
+          "__example__": "Free"
+        },
+        "total": {
+          "type": "string",
+          "__example__": "RM 1,799"
+        },
+        "payment_method": {
+          "type": "string",
+          "__example__": "FPX Online Banking"
+        },
+        "delivery_address": {
+          "type": "string",
+          "__example__": "18 Jalan Bukit Bintang, Kuala Lumpur, 55100"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "order_confirmation_form",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "Review Your Order"
+              },
+              {
+                "type": "TextBody",
+                "text": "${'Order ID: ' + data.order_id}"
+              },
+              {
+                "type": "TextCaption",
+                "text": "${'Customer: ' + data.customer_name}"
+              },
+              {
+                "type": "TextSubheading",
+                "text": "Items"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.items_summary}"
+              },
+              {
+                "type": "TextSubheading",
+                "text": "Payment Summary"
+              },
+              {
+                "type": "TextCaption",
+                "text": "${'Subtotal: ' + data.subtotal + ' | Discount: ' + data.discount + ' | Shipping: ' + data.shipping}"
+              },
+              {
+                "type": "TextHeading",
+                "text": "${'Total: ' + data.total}"
+              },
+              {
+                "type": "TextCaption",
+                "text": "${'Payment: ' + data.payment_method}"
+              },
+              {
+                "type": "TextCaption",
+                "text": "${'Delivery: ' + data.delivery_address}"
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "decision",
+                "label": "Confirm or cancel this order?",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "confirm",
+                    "title": "Confirm Order"
+                  },
+                  {
+                    "id": "cancel",
+                    "title": "Cancel Order"
+                  }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "Submit Decision",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "order_id": "${data.order_id}",
+                    "flow_token": "${data.flow_token}",
+                    "decision": "${form.decision}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
