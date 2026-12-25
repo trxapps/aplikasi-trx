@@ -16,7 +16,7 @@ const json = (res, status, body) => {
   return res.send(JSON.stringify(body));
 };
 
-const isAllowedRoute = (method, path) => {
+const isOrderRoute = (path) =>\n  path.startsWith('/orders/') && /^TRX-[A-Z0-9]{4,16}$/i.test(path.slice('/orders/'.length));\n\nconst isAllowedRoute = (method, path) => {
   if (method === 'GET' && GET_ROUTES.has(path)) return true;
   if (method === 'GET' && /^\/orders\/TRX-[A-Z0-9]{4,16}$/i.test(path)) return true;
   return method === 'POST' && POST_ROUTES.has(path);
