@@ -1,4 +1,4 @@
-import { groupCatalogRows } from './_catalog.js';
+import { groupCatalogRows } from '../server/catalog.js';
 
 const PRODUCTS_API_URL = process.env.TRX_PRODUCTS_API_URL
   || 'https://axednjikcambzbkxyqpp.supabase.co/functions/v1/get-meta-catalog-products';
