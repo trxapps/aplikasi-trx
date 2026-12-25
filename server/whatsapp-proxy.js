@@ -42,11 +42,15 @@ export function createWhatsAppProxyHandler({
     const method = String(req.method || 'GET').toUpperCase();
     const requestUrl = new URL(req.url || '/', 'https://vercel.local');
     const prefix = '/api/whatsapp';
-    if (!requestUrl.pathname.startsWith(prefix + '/')) {
+    if (requestUrl.pathname !== prefix) {
       return json(res, 404, { ok: false, message: 'WhatsApp API route not found.' });
     }
 
-    const subPath = requestUrl.pathname.slice(prefix.length);
+    const routeParam = req.query?.__whatsapp_path
+      ?? requestUrl.searchParams.get('__whatsapp_path')
+      ?? '';
+    const routeValue = Array.isArray(routeParam) ? routeParam.join('/') : String(routeParam);
+    const subPath = routeValue ? `/${routeValue.replace(/^\\/+/, '')}` : '';
     if (!isAllowedRoute(method, subPath)) {
       if (GET_ROUTES.has(subPath) || POST_ROUTES.has(subPath) || subPath.startsWith('/orders/')) {
         res.setHeader('Allow', 'GET, POST');
@@ -58,7 +62,9 @@ export function createWhatsAppProxyHandler({
     let target;
     try {
       target = new URL(resolveBaseUrl(baseUrl) + subPath);
-      target.search = requestUrl.search;
+      const forwardedParams = new URLSearchParams(requestUrl.searchParams);
+      forwardedParams.delete('__whatsapp_path');
+      target.search = forwardedParams.toString();
     } catch {
       return json(res, 500, { ok: false, message: 'WhatsApp API proxy configuration is invalid.' });
     }
