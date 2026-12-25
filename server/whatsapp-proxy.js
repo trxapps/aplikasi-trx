@@ -50,7 +50,7 @@ export function createWhatsAppProxyHandler({
       ?? requestUrl.searchParams.get('__whatsapp_path')
       ?? '';
     const routeValue = Array.isArray(routeParam) ? routeParam.join('/') : String(routeParam);
-    const subPath = routeValue ? `/${routeValue.replace(/^\\/+/, '')}` : '';
+    const subPath = routeValue ? (routeValue.startsWith('/') ? routeValue : `/${routeValue}`) : '';
     if (!isAllowedRoute(method, subPath)) {
       if (GET_ROUTES.has(subPath) || POST_ROUTES.has(subPath) || subPath.startsWith('/orders/')) {
         res.setHeader('Allow', 'GET, POST');
