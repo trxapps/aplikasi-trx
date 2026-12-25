@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupCatalogRows } from '../api/_catalog.js';
+import { groupCatalogRows } from '../server/catalog.js';
 
 test('groups variants by product URL and preserves the storefront product contract', () => {
   const products = groupCatalogRows([
