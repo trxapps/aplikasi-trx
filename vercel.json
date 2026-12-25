@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/whatsapp/:path*",
+      "destination": "/api/whatsapp?__whatsapp_path=:path*"
+    }
+  ]
+}
